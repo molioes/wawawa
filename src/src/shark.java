@@ -49,7 +49,7 @@ class shark extends Brick{
     }
 
     public boolean follow(shark this, paintbrush p){
-
+        //wau dau skaub
         if(this.intersects(p)) {
             return false;
         }
@@ -62,7 +62,7 @@ class shark extends Brick{
         //Draw the Paddle with graphics methods
         //or use an Image
         window.setColor(Color.RED);
-        window.drawString("FISHDFHKSDJFKSDHGLD",100,100);
+        window.drawString("bidoof mega ex ultraterrestialization gigantimax gigungiga gungunginga",100,300);
 
 
         //PICK ONE -  YOU CANNOT DO BOTH!!!!
