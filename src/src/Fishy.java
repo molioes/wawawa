@@ -55,13 +55,7 @@ import java.util.Arrays;
             //or use an Image
             window.setColor(Color.RED);
             window.drawString("FISHDFHKSDJFKSDHGLD",100,100);
-//            for(int i =0;i<painted.length;i++){
-//                for(int j = 0;j<painted.length;j++){
-//                    if(painted[i][j]==1){
-//                        window.fillRect(i*10,j*10,50,50);
-//                    }
-//                }
-//            }
+
 
             //PICK ONE -  YOU CANNOT DO BOTH!!!!
 
