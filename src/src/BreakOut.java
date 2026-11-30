@@ -17,6 +17,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 	private int recent;
 	private int tick;
     private Fishy fihs;
+    private shark shaq;
 	
 	//NOTE : CCOMPLETE ALL of STEP 2 AFTER the PADDLE works
 	//step 2
@@ -46,6 +47,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		Factory.run(10,10);
 		maze = new mazeOnScreen(Factory.getMaze());
         fihs = new Fishy(200, 200, 50, 50, 100);
+        shaq = new shark(150, 200, 50, 50, 100);
 		//Step 2
 		//initialize the Ball
 		//start the bal in the middle of the screen
