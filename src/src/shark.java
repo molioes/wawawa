@@ -48,6 +48,14 @@ class shark extends Brick{
         return yes;
     }
 
+    public boolean follow(shark this, paintbrush p){
+
+        if(this.intersects(p)) {
+            return false;
+        }
+        return true;
+    }
+
     public void paint( Graphics window )
     {
 
