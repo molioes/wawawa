@@ -66,5 +66,13 @@ public class GeneratorRunner {
             }
             System.out.println();
         }
+        System.out.println();
+        char[][] aug = Factory.getAugmentedMaze();
+        for(char[] arr:aug){
+            for(char c : arr){
+                System.out.print(c);
+            }
+            System.out.println();
+        }
     }
 }
