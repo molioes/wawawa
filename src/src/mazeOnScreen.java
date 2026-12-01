@@ -11,7 +11,7 @@ class mazeOnScreen extends Canvas{
         for(int i =0;i<maze.length;i++){
             for(int j = 0;j<maze.length;j++){
                 if(maze[i][j]=='0'){
-                    list.add(new Rectangle(i*50,j*50,50,50));
+                    list.add(new Rectangle(j*50,i*50,50,50));
                 }
             }
         }
@@ -29,7 +29,7 @@ class mazeOnScreen extends Canvas{
         for(int i =0;i<maze.length;i++){
             for(int j = 0;j<maze.length;j++){
                 if(maze[i][j]=='0'){
-                    window.fillRect(i*50,j*50,50,50);
+                    window.fillRect(j*50,i*50,50,50);
                 }
             }
         }
