@@ -37,16 +37,16 @@ public class GeneratorRunner {
             int[] min = b.minCoords;
             int[] max = b.maxCoords;
             if(b.isHorizontal){
-                hrz[min[0]][min[1]] = '*';
-                hrz[max[0]][max[1]] = '*';
+                hrz[min[0]][min[1]] = '*'; //*
+                hrz[max[0]][max[1]] = '*'; //*
                 for(int i=min[1]+1; i<max[1]; i++)
                     hrz[min[0]][i] = '-';
             }
             else{
-                vrt[min[0]][min[1]] = '*';
-                vrt[max[0]][max[1]] = '*';
+                vrt[min[0]][min[1]] = '*'; //*
+                vrt[max[0]][max[1]] = '*'; //*
                 for(int i=min[0]+1; i<max[0]; i++)
-                    hrz[i][min[1]] = '|';
+                    vrt[i][min[1]] = '|';
             }
         }
         System.out.println();
