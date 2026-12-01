@@ -14,6 +14,7 @@ public class Factory {
         loop((int) Math.floor(maze.length*maze[0].length*(Math.random()*1.25)));
         configure((int) Math.ceil(maze.length*(Math.random()*0.5)));
         retrieve();
+        printAugmentedMaze();
     }
     private static void loop(int n){
         int panic = 0;
@@ -122,6 +123,14 @@ public class Factory {
             if(b.intersects(bowl))
                 return true;
         return false;
+    }
+    private static void printAugmentedMaze(){
+        for(char[] arr:aug){
+            for(char c : arr){
+                System.out.print(c);
+            }
+            System.out.println();
+        }
     }
     public static char[][] getMaze(){
         return maze;
