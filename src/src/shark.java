@@ -4,6 +4,8 @@ class shark extends Brick{
     private int x, y, w, h;
     private Image I;
     private int[][] painted;
+    private int xSpeed;
+    private int ySpeed;
 
     public shark(int xx, int yy, int ww, int hh, int size){
         x = xx;
@@ -25,6 +27,7 @@ class shark extends Brick{
     public void getPaint(){
         painted[getX()/10][getY()/10]=1;
     }
+
     //paintbrsuh
     public void recur(int r, int c, mazeOnScreen m){
         if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)) {
@@ -54,6 +57,28 @@ class shark extends Brick{
             return false;
         }
         return true;
+    }
+
+    public void move(){
+        this.setX(this.getX() + xSpeed);
+        this.setY(this.getY() + ySpeed);
+    }
+
+    public void keepInBounds( mazeOnScreen m) {
+        if(onPath(m)) {
+            if (this.getX() + xSpeed <= 1 || this.getX() + xSpeed >= 820 - this.getW()) {
+                xSpeed *= (-1);
+                this.setX(this.getX() + xSpeed);
+            }
+            if (this.getY() + ySpeed <= 1) {// || this.getY() + ySpeed >= 620-this.getH()){
+                ySpeed *= (-1);
+                this.setY(this.getY() + ySpeed);
+            }
+            if (this.getY() + ySpeed >= 605 - this.getH()) {
+                xSpeed = 0;
+                ySpeed = 0;
+            }
+        }
     }
 
     public void paint( Graphics window )
