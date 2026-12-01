@@ -3,7 +3,7 @@ import java.util.Arrays;
     class Fishy extends Brick{
         private int x, y, w, h;
         private Image I;
-        private int[][] painted;
+        private int[][] shadow;
 
         public Fishy(int xx, int yy, int ww, int hh, int size){
             x = xx;
@@ -11,9 +11,9 @@ import java.util.Arrays;
             w = ww;
             h = hh;
             I=Toolkit.getDefaultToolkit().getImage("fishyleft.png");
-            painted = new int[size][size];
-            for(int i =0;i<painted.length;i++){
-                Arrays.fill(painted[i],0);
+            shadow = new int[size][size];
+            for(int i =0;i<shadow.length;i++){
+                Arrays.fill(shadow[i],Integer.MAX_VALUE);
             }
         }
         public int getX( ){ return x; }
@@ -22,17 +22,18 @@ import java.util.Arrays;
         public void setY( int wy ){ y = wy; }
         public int getW(){ return w; }
         public int getH(){ return h; }
-        public void getPaint(){
-            painted[getX()/10][getY()/10]=1;
-        }
 //paintbrsuh
-        public void recur(int r, int c, mazeOnScreen m){
-            if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)) {
-
-                recur(r - 1, c, m);
-                recur(r + 1, c, m);
-                recur(r, c - 1, m);
-                recur(r, c + 1, m);
+        public void recur(int r, int c, mazeOnScreen m,int s, paintbrush p){
+            if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)&&s<shadow[r][c]) {
+                if(p.intersects(this)){
+                    shadow[r][c]=s;
+                    return;
+                }
+                shadow[r][c]=s;
+                recur(r - 1, c, m,s+1,p);
+                recur(r + 1, c, m,s+1,p);
+                recur(r, c - 1, m,s+1,p);
+                recur(r, c + 1, m,s+1,p);
             }
         }
 
@@ -55,9 +56,9 @@ import java.util.Arrays;
             //or use an Image
             window.setColor(Color.RED);
             window.drawString("FISHDFHKSDJFKSDHGLD",100,100);
-//            for(int i =0;i<painted.length;i++){
-//                for(int j = 0;j<painted.length;j++){
-//                    if(painted[i][j]==1){
+//            for(int i =0;i<shadow.length;i++){
+//                for(int j = 0;j<shadow.length;j++){
+//                    if(shadow[i][j]==1){
 //                        window.fillRect(i*10,j*10,50,50);
 //                    }
 //                }
