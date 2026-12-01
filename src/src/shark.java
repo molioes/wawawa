@@ -70,7 +70,7 @@ class shark extends Brick{
                 xSpeed *= (-1);
                 this.setX(this.getX() + xSpeed);
             }
-            if (this.getY() + ySpeed <= 1) {// || this.getY() + ySpeed >= 620-this.getH()){
+            if (this.getY() + ySpeed <= 1) {
                 ySpeed *= (-1);
                 this.setY(this.getY() + ySpeed);
             }
