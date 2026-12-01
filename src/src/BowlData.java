@@ -1,8 +1,8 @@
 public class BowlData {
-    private boolean isHorizontal;
-    private int[] minCoords;
-    private int[] maxCoords;
-    private int[] startCoords;
+    public boolean isHorizontal;
+    public int[] minCoords;
+    public int[] maxCoords;
+    public int[] startCoords;
     public BowlData(int minX, int minY, int maxX, int maxY, int sX, int sY){
         if(minX==maxX)
             isHorizontal = false;

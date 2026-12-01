@@ -31,5 +31,40 @@ public class GeneratorRunner {
         System.out.println();
         System.out.println(Factory.getBowls());
         System.out.println(Factory.getBowls().size());
+        char[][] vrt = new char[maze.length][maze[0].length];
+        char[][] hrz = new char[maze.length][maze[0].length];
+        for(BowlData b : Factory.getBowls()){
+            int[] min = b.minCoords;
+            int[] max = b.maxCoords;
+            if(b.isHorizontal){
+                hrz[min[0]][min[1]] = '*';
+                hrz[max[0]][max[1]] = '*';
+                for(int i=min[1]+1; i<max[1]; i++)
+                    hrz[min[0]][i] = '-';
+            }
+            else{
+                vrt[min[0]][min[1]] = '*';
+                vrt[max[0]][max[1]] = '*';
+                for(int i=min[0]+1; i<max[0]; i++)
+                    hrz[i][min[1]] = '|';
+            }
+        }
+        System.out.println();
+        for(int i=0; i<hrz.length; i++){
+            for(int j=0; j<hrz[0].length; j++){
+                boolean vrtE = vrt[i][j]==0;
+                boolean hrzE = hrz[i][j]==0;
+                if(vrtE&&hrzE) {
+                    System.out.print(maze[i][j]);
+                    continue;
+                }
+                if(!(vrtE||hrzE)) {
+                    System.out.print("+");
+                    continue;
+                }
+                System.out.print(!vrtE?vrt[i][j]:hrz[i][j]);
+            }
+            System.out.println();
+        }
     }
 }
