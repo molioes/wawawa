@@ -1,6 +1,7 @@
 import java.util.*;
 public class Factory {
     private static char[][] maze;
+    private static char[][] aug;
     private static HashSet<BowlData> bowls;
     public static void run(int rows, int cols) {
         Kruskal k = new Kruskal(rows,cols);
@@ -12,6 +13,8 @@ public class Factory {
         }
         loop((int) Math.floor(maze.length*maze[0].length*(Math.random()*1.25)));
         configure((int) Math.ceil(maze.length*(Math.random()*0.5)));
+        retrieve();
+        printAugmentedMaze();
     }
     private static void loop(int n){
         int panic = 0;
@@ -21,6 +24,42 @@ public class Factory {
             if(adj(r,c,true)==1){
                 maze[r][c] = '1';
                 n--;
+            }
+        }
+    }
+    private static void retrieve(){
+        aug = new char[maze.length][maze[0].length];
+        char[][] vrt = new char[maze.length][maze[0].length];
+        char[][] hrz = new char[maze.length][maze[0].length];
+        for(BowlData b : getBowls()){
+            int[] min = b.minCoords;
+            int[] max = b.maxCoords;
+            if(b.isHorizontal){
+                hrz[min[0]][min[1]] = '*'; //*
+                hrz[max[0]][max[1]] = '*'; //*
+                for(int i=min[1]+1; i<max[1]; i++)
+                    hrz[min[0]][i] = '-';
+            }
+            else{
+                vrt[min[0]][min[1]] = '*'; //*
+                vrt[max[0]][max[1]] = '*'; //*
+                for(int i=min[0]+1; i<max[0]; i++)
+                    vrt[i][min[1]] = '|';
+            }
+        }
+        for(int i=0; i<hrz.length; i++){
+            for(int j=0; j<hrz[0].length; j++) {
+                boolean vrtE = vrt[i][j] == 0;
+                boolean hrzE = hrz[i][j] == 0;
+                if (vrtE && hrzE) {
+                    aug[i][j] = maze[i][j];
+                    continue;
+                }
+                if (!(vrtE || hrzE)) {
+                    aug[i][j] = '+';
+                    continue;
+                }
+                aug[i][j] = (!vrtE ? vrt[i][j] : hrz[i][j]);
             }
         }
     }
@@ -85,9 +124,18 @@ public class Factory {
                 return true;
         return false;
     }
+    private static void printAugmentedMaze(){
+        for(char[] arr:aug){
+            for(char c : arr){
+                System.out.print(c);
+            }
+            System.out.println();
+        }
+    }
     public static char[][] getMaze(){
         return maze;
     }
+    public static char[][] getAugmentedMaze() {return aug;}
     public static HashSet<BowlData> getBowls(){
         return bowls;
     }
