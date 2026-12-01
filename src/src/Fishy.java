@@ -23,6 +23,20 @@ import java.util.Arrays;
         public int getW(){ return w; }
         public int getH(){ return h; }
 //paintbrsuh
+        public void move(paintbrush p){
+            int h =p.getX()-x;
+            int v =p.getY()-y;
+            boolean bigger;
+            boolean flag =false;
+            if(Math.abs(h)<Math.abs(v)) bigger = true;
+            else bigger = false;
+            if(bigger){
+                if(h>0){
+
+                }
+            }
+
+        }
         public void recur(int r, int c, mazeOnScreen m,int s, paintbrush p){
             if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)&&s<shadow[r][c]) {
                 if(p.intersects(this)){
