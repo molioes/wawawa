@@ -37,7 +37,7 @@ import java.util.Arrays;
 
         }
         public void moveUp(mazeOnScreen m){
-            I=Toolkit.getDefaultToolkit().getImage("fishyup.jpg");
+            I=Toolkit.getDefaultToolkit().getImage("fishyup.png");
             if(getY()>15)
                 setY(getY()-50);
             if(!onPath(m))setY(getY()+50);

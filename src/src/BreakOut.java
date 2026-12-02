@@ -120,6 +120,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			keys[1]=false;
 		}
 		tick++;
+		if(tick%10==0) fihs.move(paint,maze);
 
 		//step 1 - draw a Paddle
 		paint.paint(window);
