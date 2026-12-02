@@ -141,8 +141,6 @@ import java.util.Arrays;
 
             //Draw the Paddle with graphics methods
             //or use an Image
-            window.setColor(Color.RED);
-            window.drawString("FISHDFHKSDJFKSDHGLD",100,100);
 //            for(int i =0;i<shadow.length;i++){
 //                for(int j = 0;j<shadow.length;j++){
 //                    if(shadow[i][j]==1){
