@@ -22,7 +22,94 @@ import java.util.Arrays;
         public void setY( int wy ){ y = wy; }
         public int getW(){ return w; }
         public int getH(){ return h; }
+        public void moveLeft(mazeOnScreen m){
+            I=Toolkit.getDefaultToolkit().getImage("fishyleft.png");
+            if(getX()>15&&onPath(m))
+                setX(getX()-50);
+            if(!onPath(m)) setX(getX()+50);
+
+        }
+        public void moveRight(mazeOnScreen m){
+            I=Toolkit.getDefaultToolkit().getImage("fishyright.png");
+            if(getX()<420)
+                setX(getX()+50);
+            if(!onPath(m)) setX(getX()-50);
+
+        }
+        public void moveUp(mazeOnScreen m){
+            I=Toolkit.getDefaultToolkit().getImage("fishyup.jpg");
+            if(getY()>15)
+                setY(getY()-50);
+            if(!onPath(m))setY(getY()+50);
+
+        }
+        public void moveDown(mazeOnScreen m){
+            I=Toolkit.getDefaultToolkit().getImage("fishydown.png");
+            if(getY()<420)
+                setY(getY()+50);
+            if(!onPath(m))setY(getY()-50);
+
+        }
 //paintbrsuh
+        public void move(paintbrush p,mazeOnScreen m){
+            int h =p.getX()-x;
+            int v =p.getY()-y;
+            boolean bigger;
+            boolean flag =false;
+            if(Math.abs(h)<Math.abs(v)) bigger = true;
+            else bigger = false;
+            int oldx = getX();
+            int oldy=getY();
+            if(bigger){
+                if(h>0){
+                    moveRight(m);
+                    if(oldx==getX()){
+                        if(v>0){
+                            moveDown(m);
+                        }
+                        else{
+                            moveUp(m);
+                        }
+                    }
+                }
+                else{
+                    moveLeft(m);
+                    if(oldx==getX()){
+                        if(v>0){
+                            moveDown(m);
+                        }
+                        else{
+                            moveUp(m);
+                        }
+                    }
+                }
+            }
+            else{
+                if(v>0){
+                    moveDown(m);
+                    if(oldy==getY()){
+                        if(h>0){
+                            moveRight(m);
+                        }
+                        else{
+                            moveLeft(m);
+                        }
+                    }
+                }
+                else{
+                    moveUp(m);
+                    if(oldy==getY()){
+                        if(h>0){
+                            moveRight(m);
+                        }
+                        else{
+                            moveLeft(m);
+                        }
+                    }
+                }
+            }
+
+        }
         public void recur(int r, int c, mazeOnScreen m,int s, paintbrush p){
             if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)&&s<shadow[r][c]) {
                 if(p.intersects(this)){
@@ -54,8 +141,6 @@ import java.util.Arrays;
 
             //Draw the Paddle with graphics methods
             //or use an Image
-            window.setColor(Color.RED);
-            window.drawString("FISHDFHKSDJFKSDHGLD",100,100);
 //            for(int i =0;i<shadow.length;i++){
 //                for(int j = 0;j<shadow.length;j++){
 //                    if(shadow[i][j]==1){
