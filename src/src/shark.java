@@ -53,10 +53,11 @@ class shark extends Brick{
 
     public boolean follow(shark this, paintbrush p){
         //wau dau skaub
-        if(this.intersects(p)) {
-            return false;
+        if(this.intersects(p)){
+            return true;
         }
-        return true;
+
+        return false;
     }
 
     public void move(){
@@ -87,7 +88,8 @@ class shark extends Brick{
         //Draw the Paddle with graphics methods
         //or use an Image
         window.setColor(Color.RED);
-        window.drawString("bidoof mega ex ultraterrestialization gigantimax gigungiga gungunginga",100,300);
+        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
+        window.drawString("forever... But it WAS foggy that night ",10,330);
 
 
         //PICK ONE -  YOU CANNOT DO BOTH!!!!
