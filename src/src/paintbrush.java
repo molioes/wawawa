@@ -96,5 +96,8 @@ class paintbrush extends Brick{
     	g2.drawImage(I, getX(), getY(), getW(), getH(), this);
 
     }
+    public String toString(){
+        return getX()+" "+getY();
+    }
     //wuahawugwa
 }
