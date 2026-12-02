@@ -47,7 +47,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		maze = new mazeOnScreen(Factory.getMaze());
 		while(!paint.onPath(maze))
 			paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,100);
-        fihs = new Fishy(200, 200, 50, 50, 100);
+        do fihs = new Fishy(Helper.chooseRandom(0, 500, 50), Helper.chooseRandom(0, 500, 50), 50, 50, 100);
+        while (!fihs.onPath(maze));
         shaq = new shark(150, 145, 70, 60, 100);
 		//Step 2
 		//initialize the Ball
