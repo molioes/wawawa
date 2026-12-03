@@ -6,6 +6,7 @@ class shark extends Brick{
     private int[][] painted;
     private int xSpeed;
     private int ySpeed;
+    private int[][] shadow;
 
     public shark(int xx, int yy, int ww, int hh, int size){
         x = xx;
@@ -50,37 +51,50 @@ class shark extends Brick{
         }
         return yes;
     }
+    public void moveLeft(mazeOnScreen m){
+        I=Toolkit.getDefaultToolkit().getImage("sharkLeft.png");
+        if(getX()>15&&onPath(m))
+            setX(getX()-50);
+        if(!onPath(m))
+            setX(getX()+50);
 
-    public boolean follow(shark this, paintbrush p){
+    }
+    public void moveRight(mazeOnScreen m){
+        I=Toolkit.getDefaultToolkit().getImage("sharkRight.png");
+        if(getX()<420)
+            setX(getX()+50);
+        if(!onPath(m))
+            setX(getX()-50);
+
+    }
+    public void moveUp(mazeOnScreen m){
+        I=Toolkit.getDefaultToolkit().getImage("sharkUp.jpg");
+        if(getY()>15)
+            setY(getY()-50);
+        if(!onPath(m))
+            setY(getY()+50);
+
+    }
+    public void moveDown(mazeOnScreen m){
+        I=Toolkit.getDefaultToolkit().getImage("sharkDown.png");
+        if(getY()<420)
+            setY(getY()+50);
+        if(!onPath(m))
+            setY(getY()-50);
+
+    }
+
+    public void follow(shark this, paintbrush p, mazeOnScreen m){
         //wau dau skaub
         if(this.intersects(p)){
-            return true;
+            return;
         }
+        if(this.getX() < 500 && this.getY() < 500 && this.getY() > -1 && this.getX() > -1){
 
-        return false;
-    }
-
-    public void move(){
-        this.setX(this.getX() + xSpeed);
-        this.setY(this.getY() + ySpeed);
-    }
-
-    public void keepInBounds( mazeOnScreen m) {
-        if(onPath(m)) {
-            if (this.getX() + xSpeed <= 1 || this.getX() + xSpeed >= 820 - this.getW()) {
-                xSpeed *= (-1);
-                this.setX(this.getX() + xSpeed);
-            }
-            if (this.getY() + ySpeed <= 1) {
-                ySpeed *= (-1);
-                this.setY(this.getY() + ySpeed);
-            }
-            if (this.getY() + ySpeed >= 605 - this.getH()) {
-                xSpeed = 0;
-                ySpeed = 0;
-            }
         }
     }
+
+
 
     public void paint( Graphics window )
     {
