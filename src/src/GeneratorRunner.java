@@ -74,5 +74,16 @@ public class GeneratorRunner {
             }
             System.out.println();
         }
+        System.out.println();
+        char[][] ex = new char[][] {{'1','1','1'},{'1','0','1'},{'1','0','0'}};
+        char[][] m = Helper.trace(ex,0,0,2,0);
+        Helper.printMatrix(ex);
+        System.out.println();
+        Helper.printMatrix(m);
+        System.out.println();
+        Helper.printMatrix(maze);
+        System.out.println();
+        m = Helper.trace(maze,0,1,5,7);
+        Helper.printMatrix(m);
     }
 }
