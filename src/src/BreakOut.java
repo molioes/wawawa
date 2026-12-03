@@ -124,7 +124,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		paint.paint(window);
 		tick++;
 		if(tick%10==0) {
-			fihs.move(paint,maze);
+			fihs.optimizedMove(paint,maze);
 			for(int[] item: paint.getShadow()){
 				System.out.println(Arrays.toString(item));
 			}
