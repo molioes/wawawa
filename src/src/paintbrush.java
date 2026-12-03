@@ -1,13 +1,16 @@
 import java.awt.*;
-import java.util.Arrays;
+import java.util.*;
+import java.io.*;
 
-class paintbrush extends Brick{
+public class paintbrush extends Brick{
     private int x, y, w, h;
     private Image I;
     private int[][] painted;
+    private int[][] shadow;
+    private mazeOnScreen m;
 
 
-    public paintbrush(int xx, int yy, int ww, int hh, int size){
+    public paintbrush(int xx, int yy, int ww, int hh, int size, mazeOnScreen m){
         x = xx;
         y = yy;
         w = ww;
@@ -17,6 +20,8 @@ class paintbrush extends Brick{
         for(int i =0;i<painted.length;i++){
             Arrays.fill(painted[i],0);
         }
+        shadow = m.getS();
+        this.m=m;
     }
     public int getX( ){ return x; }
     public void setX( int ex ){ x = ex; }
@@ -66,6 +71,9 @@ class paintbrush extends Brick{
         return true;
 
     }
+    public int[][] getShadow(){
+        return shadow;
+    }
     public void paint( Graphics window )
     {
 
@@ -78,6 +86,27 @@ class paintbrush extends Brick{
                     window.fillRect(i*10,j*10,50,50);
                 }
             }
+        }
+        Queue<Integer[]> q = new LinkedList<>();
+        q.add(new Integer[]{getY(),getX()});
+        int count=0;
+        shadow = m.getS();
+        while(!q.isEmpty()){
+            Queue<Integer[]> temp = new LinkedList<>();
+            while(!q.isEmpty()){
+                Integer[] pee = q.remove();
+                int r = pee[0];
+                int c = pee[1];
+                if(r>0&&r<shadow.length&&c>0&&c<shadow[r].length&&shadow[r][c]<count){
+                    shadow[r][c]=count;
+                    temp.add(new Integer[]{r-1,c});
+                    temp.add(new Integer[]{r+1,c});
+                    temp.add(new Integer[]{r,c-1});
+                    temp.add(new Integer[]{r,c+1});
+                }
+            }
+            q=temp;
+            count++;
         }
 
         //PICK ONE -  YOU CANNOT DO BOTH!!!!

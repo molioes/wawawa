@@ -1,6 +1,7 @@
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
+import java.util.*;
 
 class BreakOut extends JPanel implements Runnable, KeyListener
 {
@@ -41,12 +42,13 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		//Step 1
 		//initialize the Paddle
 		//put the paddle close to the bottom of the screen.
-		paint = new paintbrush(200,200,50,50,100);
-
 		Factory.run(10,10);
 		maze = new mazeOnScreen(Factory.getMaze());
+		paint = new paintbrush(200,200,50,50,100,maze);
+
+
 		while(!paint.onPath(maze))
-			paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,100);
+			paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,100,maze);
         do fihs = new Fishy(Helper.chooseRandom(0, 500, 50), Helper.chooseRandom(0, 500, 50), 50, 50, 100);
         while (!fihs.onPath(maze));
         shaq = new shark(150, 145, 70, 60, 100);
@@ -119,11 +121,18 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			keys[3]=false;
 			keys[1]=false;
 		}
+		paint.paint(window);
 		tick++;
-		if(tick%10==0) fihs.move(paint,maze);
+		if(tick%10==0) {
+			fihs.move(paint,maze);
+			for(int[] item: paint.getShadow()){
+				System.out.println(Arrays.toString(item));
+			}
+			System.out.println();
+		}
 
 		//step 1 - draw a Paddle
-		paint.paint(window);
+
 		maze.paint(window);
         fihs.paint(window);
         shaq.paint(window);

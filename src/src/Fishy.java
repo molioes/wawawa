@@ -52,61 +52,38 @@ import java.util.Arrays;
         }
 //paintbrsuh
         public void move(paintbrush p,mazeOnScreen m){
-            int h =p.getX()-x;
-            int v =p.getY()-y;
-            boolean bigger;
-            boolean flag =false;
-            if(Math.abs(h)<Math.abs(v)) bigger = true;
-            else bigger = false;
-            int oldx = getX();
-            int oldy=getY();
-            if(bigger){
-                if(h>0){
-                    moveRight(m);
-                    if(oldx==getX()){
-                        if(v>0){
-                            moveDown(m);
-                        }
-                        else{
-                            moveUp(m);
-                        }
-                    }
-                }
-                else{
-                    moveLeft(m);
-                    if(oldx==getX()){
-                        if(v>0){
-                            moveDown(m);
-                        }
-                        else{
-                            moveUp(m);
-                        }
-                    }
-                }
+            int[][] maze = p.getShadow();
+            int v = x/50;
+            int h = y/50;
+            int i=Integer.MAX_VALUE;
+            int dir=0;
+            if(h>1&&i>maze[h-1][v]){
+                dir=1;
+                i=maze[h-1][v];
             }
-            else{
-                if(v>0){
-                    moveDown(m);
-                    if(oldy==getY()){
-                        if(h>0){
-                            moveRight(m);
-                        }
-                        else{
-                            moveLeft(m);
-                        }
-                    }
-                }
-                else{
-                    moveUp(m);
-                    if(oldy==getY()){
-                        if(h>0){
-                            moveRight(m);
-                        }
-                        else{
-                            moveLeft(m);
-                        }
-                    }
-                }
+            if(h<maze.length-1&&i>maze[h+1][v]){
+                dir=2;
+                i=maze[h+1][v];
+            }
+            if(v>1&&i>maze[h][v-1]){
+                dir=3;
+                i=maze[h][v-1];
+            }
+            if(v<maze[0].length-1&&i>maze[h][v+1]){
+                dir=4;
+                i=maze[h][v+1];
+            }
+            if(dir==1){
+                moveUp(m);
+            }
+            if(dir==2){
+                moveDown(m);
+            }
+            if(dir==3){
+                moveLeft(m);
+            }
+            if(dir==4){
+                moveRight(m);
             }
 
         }
