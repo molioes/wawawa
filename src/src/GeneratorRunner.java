@@ -1,3 +1,5 @@
+import java.awt.event.HierarchyListener;
+
 public class GeneratorRunner {
     public static void main(String[] args) {
         Kruskal k = new Kruskal(20,20);
@@ -74,5 +76,26 @@ public class GeneratorRunner {
             }
             System.out.println();
         }
+        System.out.println();
+        char[][] ex = new char[][] {{'1','1','1'},{'1','0','1'},{'1','0','0'}};
+        char[][] m = Helper.trace(ex,0,0,2,0);
+        Helper.printMatrix(ex);
+        System.out.println();
+        Helper.printMatrix(m);
+        System.out.println();
+        Helper.printMatrix(maze);
+        System.out.println();
+        int x = 0;
+        int y = 0;
+        int x2 = 0;
+        int y2 = 0;
+        while(maze[x][y]=='0'||maze[x2][y2]=='0'){
+            x = Helper.chooseRandom(0,10,1);
+            y = Helper.chooseRandom(0,10,1);
+            x2 = Helper.chooseRandom(0,10,1);
+            y2 = Helper.chooseRandom(0,10,1);
+        }
+        m = Helper.trace(maze,x,y,x2,y2);
+        Helper.printMatrix(m);
     }
 }
