@@ -5,8 +5,8 @@ import javax.swing.*;
 
 class BreakOutRunner extends JFrame
 {
-	private static final int WIDTH = 500;
-	private static final int HEIGHT = 500;
+	private static final int WIDTH = 515;
+	private static final int HEIGHT = 535;
 
 	public BreakOutRunner()
 	{
