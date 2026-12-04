@@ -15,7 +15,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 	private paintbrush paint;
 	private mazeOnScreen maze;
 	private int recent;
-	private int tick;
+	private long tick;
     private Fishy fihs;
     private shark shaq;
 	
@@ -93,7 +93,6 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		{
 			if((tick%10)==0) {
 				paint.moveLeft(maze);
-				tick = 0;
 			}
 			//move the paddle left			
 			keys[2] = false;
@@ -103,32 +102,28 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		// right arrow is pressed
 		if(keys[2]&&recent==2)
 		{
-			if((tick%10)==0){paint.moveRight(maze);tick=0;}
+			if((tick%10)==0){paint.moveRight(maze);}
 			//move the paddle right
 			keys[1] = false;
 			keys[3]=false;
 			keys[4]=false;
 		}
 		if(keys[3]&&recent==3){
-			if((tick%10)==0){paint.moveUp(maze); tick=0;}
+			if((tick%10)==0){paint.moveUp(maze);}
 			keys[2] = false;
 			keys[1]=false;
 			keys[4]=false;
 		}
 		if(keys[4]&&recent==4){
-			if((tick%10)==0){paint.moveDown(maze);tick=0;}
+			if((tick%10)==0){paint.moveDown(maze);}
 			keys[2] = false;
 			keys[3]=false;
 			keys[1]=false;
 		}
 		paint.paint(window);
 		tick++;
-		if(tick%10==0) {
-			fihs.optimizedMove(paint,maze);
-			for(int[] item: paint.getShadow()){
-				System.out.println(Arrays.toString(item));
-			}
-			System.out.println();
+		if(tick%15==0) {
+			fihs.optimizedMove(paint,maze);System.out.println();
 		}
 
 		//step 1 - draw a Paddle
