@@ -74,6 +74,30 @@ public class paintbrush extends Brick{
     public int[][] getShadow(){
         return shadow;
     }
+    public void update(){
+        Queue<Integer[]> q = new LinkedList<>();
+        q.add(new Integer[]{getX(),getY()});
+        int count=0;
+        shadow = m.getS();
+        while(!q.isEmpty()){
+            Queue<Integer[]> temp = new LinkedList<>();
+            while(!q.isEmpty()){
+                Integer[] pee = q.remove();
+                int r = pee[0];
+                int c = pee[1];
+                System.out.println(r+" "+c);
+                if(r>0&&r<shadow.length&&c>0&&c<shadow[r].length&&shadow[r][c]<count){
+                    shadow[r][c]=count;
+                    temp.add(new Integer[]{r-1,c});
+                    temp.add(new Integer[]{r+1,c});
+                    temp.add(new Integer[]{r,c-1});
+                    temp.add(new Integer[]{r,c+1});
+                }
+            }
+            q=temp;
+            count++;
+        }
+    }
     public void paint( Graphics window )
     {
 
@@ -87,27 +111,7 @@ public class paintbrush extends Brick{
                 }
             }
         }
-        Queue<Integer[]> q = new LinkedList<>();
-        q.add(new Integer[]{getY(),getX()});
-        int count=0;
-        shadow = m.getS();
-        while(!q.isEmpty()){
-            Queue<Integer[]> temp = new LinkedList<>();
-            while(!q.isEmpty()){
-                Integer[] pee = q.remove();
-                int r = pee[0];
-                int c = pee[1];
-                if(r>0&&r<shadow.length&&c>0&&c<shadow[r].length&&shadow[r][c]<count){
-                    shadow[r][c]=count;
-                    temp.add(new Integer[]{r-1,c});
-                    temp.add(new Integer[]{r+1,c});
-                    temp.add(new Integer[]{r,c-1});
-                    temp.add(new Integer[]{r,c+1});
-                }
-            }
-            q=temp;
-            count++;
-        }
+
 
         //PICK ONE -  YOU CANNOT DO BOTH!!!!
 
