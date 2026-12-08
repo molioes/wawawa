@@ -7,7 +7,7 @@ class shark extends Brick{
     private int xSpeed;
     private int ySpeed;
     private int[][] shadow;
-
+    private char[][] path;
     public shark(int xx, int yy, int ww, int hh, int size){
         x = xx;
         y = yy;
@@ -17,6 +17,10 @@ class shark extends Brick{
         painted = new int[size][size];
         for(int i =0;i<painted.length;i++){
             Arrays.fill(painted[i],0);
+        }
+        shadow = new int[size][size];
+        for(int i =0;i<shadow.length;i++){
+            Arrays.fill(shadow[i],Integer.MAX_VALUE);
         }
     }
     public int getX( ){ return x; }
@@ -30,13 +34,17 @@ class shark extends Brick{
     }
 
     //paintbrsuh
-    public void recur(int r, int c, mazeOnScreen m){
-        if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)) {
-
-            recur(r - 1, c, m);
-            recur(r + 1, c, m);
-            recur(r, c - 1, m);
-            recur(r, c + 1, m);
+    public void recur(int r, int c, mazeOnScreen m,int s, paintbrush p){
+        if(r > -1 && c > -1 && r < m.getMaze().length && c < m.getMaze()[0].length && onPath(m)&&s<shadow[r][c]) {
+            if(p.intersects(this)){
+                shadow[r][c]=s;
+                return;
+            }
+            shadow[r][c]=s;
+            recur(r - 1, c, m,s+1,p);
+            recur(r + 1, c, m,s+1,p);
+            recur(r, c - 1, m,s+1,p);
+            recur(r, c + 1, m,s+1,p);
         }
     }
 
@@ -83,16 +91,23 @@ class shark extends Brick{
             setY(getY()-50);
 
     }
-
-    public void follow(shark this, paintbrush p, mazeOnScreen m){
-        //wau dau skaub
-        if(this.intersects(p)){
-            return;
-        }
-        if(this.getX() < 500 && this.getY() < 500 && this.getY() > -1 && this.getX() > -1){
-
-        }
+    public void optimizedMove(paintbrush p, mazeOnScreen m){
+        int[] fCoords = new int[] {y/50,x/50};
+        int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
+        path = Helper.trace(m.getMaze(),fCoords[0],fCoords[1],pCoords[0],pCoords[1]);
+        int r = fCoords[0];
+        int c = fCoords[1];
+        if(c<path.length-1&&path[r][c+1]=='1')
+            moveRight(m);
+        if(c>0&&path[r][c-1]=='1')
+            moveLeft(m);
+        if(r<path.length-1&&path[r+1][c]=='1')
+            moveDown(m);
+        if(r>0&&path[r-1][c]=='1')
+            moveUp(m);
     }
+
+
 
 
 
