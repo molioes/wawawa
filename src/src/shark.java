@@ -29,6 +29,8 @@ class shark extends Brick{
     public void setY( int wy ){ y = wy; }
     public int getW(){ return w; }
     public int getH(){ return h; }
+    public void setW(int ww) { w = ww;}
+    public void setH(int hh) { h = hh;}
     public void getPaint(){
         painted[getX()/10][getY()/10]=1;
     }
@@ -106,6 +108,13 @@ class shark extends Brick{
         if(r>0&&path[r-1][c]=='1')
             moveUp(m);
     }
+    public void lose(){
+        setX(200);
+        setY(200);
+        setW(250);
+        setH(250);
+        I=Toolkit.getDefaultToolkit().getImage("sharkWin.png");
+    }
 
 
 
@@ -117,8 +126,8 @@ class shark extends Brick{
         //Draw the Paddle with graphics methods
         //or use an Image
         window.setColor(Color.RED);
-        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
-        window.drawString("forever... But it WAS foggy that night ",10,330);
+//        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
+//        window.drawString("forever... But it WAS foggy that night ",10,330);
 
 
         //PICK ONE -  YOU CANNOT DO BOTH!!!!

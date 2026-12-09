@@ -1,4 +1,5 @@
 import java.awt.event.HierarchyListener;
+import java.util.LinkedList;
 
 public class GeneratorRunner {
     public static void main(String[] args) {
@@ -97,5 +98,7 @@ public class GeneratorRunner {
         }
         m = Helper.trace(maze,x,y,x2,y2);
         Helper.printMatrix(m);
+        LinkedList<int[]> walk = Helper.randomWalk(maze,x,y,x2,y2,0,2000);
+        Helper.printListOfArrays(walk);
     }
 }

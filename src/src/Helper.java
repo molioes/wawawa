@@ -43,7 +43,6 @@ public class Helper {
         for (int i = 0; i < maze.length; i++)
             System.arraycopy(maze[i], 0, neo[i], 0, maze[0].length);
         LinkedList<int[]> coords = bfs(neo,startRow,startCol,locRow,locCol);
-        Helper.printListOfArrays(coords);
         neo = new char[maze.length][maze[0].length];
         for(int i=0; i<neo.length; i++)
             Arrays.fill(neo[i],'0');
@@ -58,6 +57,66 @@ public class Helper {
                 System.out.print(c);
             System.out.println();
         }
+    }
+    public static int adj(char[][] m, int r, int c, boolean o){
+        if(!o){
+           if(r<0||r>=m.length||c<0||c>=m[0].length||m[r][c]=='0')
+               return 0;
+           return 1;
+        }
+        return adj(m,r-1,c,false)+adj(m,r+1,c,false)+adj(m,r,c-1,false)+adj(m,r,c+1,false);
+    }
+    public static char get(char[][] m, int r, int c){
+        if(r<0||r>=m.length||c<0||c>=m[0].length)
+            return '0';
+        return m[r][c];
+    }
+    public static LinkedList<int[]> randomWalk(char[][] m, int sr, int sc, int er, int ec, int min, int max){
+        int steps = 0;
+        int r = sr;
+        int c = sc;
+        LinkedList<int[]> vis = new LinkedList<>();
+        while(true) {
+            while (steps < max) {
+                while (true) {
+                    if (r == er && c == ec && steps > min)
+                        return vis;
+                    int rand = chooseRandom(0, 4, 1);
+                    if (rand == 0)
+                        if (get(m, r - 1, c) != '0' && !contains(vis, new int[]{r - 1, c})) {
+                            r--;
+                            vis.add(new int[]{r - 1, c});
+                            break;
+                        }
+                    if (rand == 1)
+                        if (get(m, r + 1, c) != '0' && !contains(vis, new int[]{r + 1, c})) {
+                            r++;
+                            vis.add(new int[]{r + 1, c});
+                            break;
+                        }
+                    if (rand == 2)
+                        if (get(m, r, c - 1) != '0' && !contains(vis, new int[]{r, c - 1})) {
+                            c--;
+                            vis.add(new int[]{r, c - 1});
+                            break;
+                        }
+                    if (rand == 3)
+                        if (get(m, r, c + 1) != '0' && !contains(vis, new int[]{r, c + 1})) {
+                            c++;
+                            vis.add(new int[]{r, c + 1});
+                            break;
+                        }
+                }
+                steps++;
+            }
+        }
+    }
+    public static boolean contains(LinkedList<int[]> list, int[] arr){
+        for(int[] r : list){
+            if(r[0]==arr[0]&&r[1]==arr[1])
+                return true;
+        }
+        return false;
     }
     public static void printListOfArrays(LinkedList<int[]> list){
         if(list==null)
