@@ -125,7 +125,9 @@ class shark extends Brick{
 
         //Draw the Paddle with graphics methods
         //or use an Image
+        window.setFont(new Font("Algerian",Font.BOLD, 50));
         window.setColor(Color.RED);
+        window.drawString("Haha you lose", 100, 200);
 //        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
 //        window.drawString("forever... But it WAS foggy that night ",10,330);
 
