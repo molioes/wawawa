@@ -29,6 +29,8 @@ class shark extends Brick{
     public void setY( int wy ){ y = wy; }
     public int getW(){ return w; }
     public int getH(){ return h; }
+    public void setW(int ww) { w = ww;}
+    public void setH(int hh) { h = hh;}
     public void getPaint(){
         painted[getX()/10][getY()/10]=1;
     }
@@ -105,6 +107,13 @@ class shark extends Brick{
             moveDown(m);
         if(r>0&&path[r-1][c]=='1')
             moveUp(m);
+    }
+    public void lose(){
+        setX(200);
+        setY(200);
+        setW(250);
+        setH(250);
+        I=Toolkit.getDefaultToolkit().getImage("sharkWin.png");
     }
 
 
