@@ -126,8 +126,8 @@ class shark extends Brick{
         //Draw the Paddle with graphics methods
         //or use an Image
         window.setColor(Color.RED);
-        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
-        window.drawString("forever... But it WAS foggy that night ",10,330);
+//        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
+//        window.drawString("forever... But it WAS foggy that night ",10,330);
 
 
         //PICK ONE -  YOU CANNOT DO BOTH!!!!
