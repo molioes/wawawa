@@ -71,8 +71,8 @@ public class paintbrush extends Brick{
         return true;
 
     }
-    public int[][] getShadow(){
-        return shadow;
+    public int[][] getPainted(){
+        return painted;
     }
     public void update(){
         Queue<Integer[]> q = new LinkedList<>();
