@@ -108,12 +108,15 @@ class shark extends Brick{
         if(r>0&&path[r-1][c]=='1')
             moveUp(m);
     }
-    public void lose(){
-        setX(200);
-        setY(200);
-        setW(250);
-        setH(250);
+    public void lose(Graphics window){
+        setX(150);
+        setY(150);
+        setW(300);
+        setH(300);
         I=Toolkit.getDefaultToolkit().getImage("sharkWin.png");
+        window.setFont(new Font("Algerian",Font.BOLD, 50));
+        window.setColor(Color.RED);
+        window.drawString("Haha you lose", 100, 100);
     }
 
 
