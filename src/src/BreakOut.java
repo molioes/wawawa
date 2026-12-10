@@ -46,11 +46,11 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		//put the paddle close to the bottom of the screen.
 		Factory.run(10,10);
 		maze = new mazeOnScreen(Factory.getMaze());
-		paint = new paintbrush(200,200,50,50,100,maze);
+		paint = new paintbrush(200,200,50,50,50,maze);
         count=0;
 
 		while(!paint.onPath(maze))
-			paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,100,maze);
+			paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,50,maze);
         do fihs = new Fishy(Helper.chooseRandom(0, 500, 50), Helper.chooseRandom(0, 500, 50), 50, 50, 100);
         while (!fihs.onPath(maze));
         shaq = new shark(150, 145, 70, 60, 100);
@@ -130,12 +130,16 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		tick++;
 		if(tick%15==0) {
 			fihs.optimizedMove(paint,maze);System.out.println();
+			System.out.println(Arrays.toString(old[10])+" adkfsjlagdjds "+Arrays.toString(paint.getPainted()[10]));
 		}
 		boolean flag = true;
+
         for(int i =0;i<old.length;i++){
+
 			for(int j = 0;j<old[i].length;j++){
 				if(old[i][j]!=paint.getPainted()[i][j]){
 					flag = false;
+					System.out.println("poo");
 					break;
 				}
 			}
@@ -143,8 +147,9 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		if(!flag){
 			count++;
 			System.out.println("chciken");
-			old = paint.getPainted();
+
 		}
+		old = paint.getPainted();
 		//step 1 - draw a Paddle
 
 		maze.paint(window);
