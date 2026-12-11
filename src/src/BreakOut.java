@@ -161,7 +161,6 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 
 		//step 3 -draw the bricks
 		
-		
 		//step 4 - GAME LOGIC
 		//add logic to see if the ball hits the paddle
 		//add logic to see if the ball hits the bricks
