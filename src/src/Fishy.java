@@ -22,6 +22,8 @@ import java.util.Arrays;
         public void setY( int wy ){ y = wy; }
         public int getW(){ return w; }
         public int getH(){ return h; }
+        public void setW(int ww) { w = ww;}
+        public void setH(int hh) { h = hh;}
         public void moveLeft(mazeOnScreen m){
             I=Toolkit.getDefaultToolkit().getImage("fishyleft.png");
             if(getX()>15&&onPath(m))
@@ -50,43 +52,55 @@ import java.util.Arrays;
             if(!onPath(m))setY(getY()-50);
 
         }
-//paintbrsuh
-        public void move(paintbrush p,mazeOnScreen m){
-            int[][] maze = p.getShadow();
-            int v = x/50;
-            int h = y/50;
-            int i=Integer.MAX_VALUE;
-            int dir=0;
-            if(h>1&&i>maze[h-1][v]){
-                dir=1;
-                i=maze[h-1][v];
-            }
-            if(h<maze.length-1&&i>maze[h+1][v]){
-                dir=2;
-                i=maze[h+1][v];
-            }
-            if(v>1&&i>maze[h][v-1]){
-                dir=3;
-                i=maze[h][v-1];
-            }
-            if(v<maze[0].length-1&&i>maze[h][v+1]){
-                dir=4;
-                i=maze[h][v+1];
-            }
-            if(dir==1){
-                moveUp(m);
-            }
-            if(dir==2){
-                moveDown(m);
-            }
-            if(dir==3){
-                moveLeft(m);
-            }
-            if(dir==4){
-                moveRight(m);
-            }
 
+        public void lose(Graphics window){
+            setX(150);
+            setY(150);
+            setW(300);
+            setH(300);
+            I=Toolkit.getDefaultToolkit().getImage("goldwin.png");
+            window.setFont(new Font("Algerian",Font.BOLD, 50));
+            window.setColor(Color.RED);
+            window.drawString("Haha you lose", 100, 100);
         }
+
+//paintbrsuh
+//        public void move(paintbrush p,mazeOnScreen m){
+//            int[][] maze = p.getShadow();
+//            int v = x/50;
+//            int h = y/50;
+//            int i=Integer.MAX_VALUE;
+//            int dir=0;
+//            if(h>1&&i>maze[h-1][v]){
+//                dir=1;
+//                i=maze[h-1][v];
+//            }
+//            if(h<maze.length-1&&i>maze[h+1][v]){
+//                dir=2;
+//                i=maze[h+1][v];
+//            }
+//            if(v>1&&i>maze[h][v-1]){
+//                dir=3;
+//                i=maze[h][v-1];
+//            }
+//            if(v<maze[0].length-1&&i>maze[h][v+1]){
+//                dir=4;
+//                i=maze[h][v+1];
+//            }
+//            if(dir==1){
+//                moveUp(m);
+//            }
+//            if(dir==2){
+//                moveDown(m);
+//            }
+//            if(dir==3){
+//                moveLeft(m);
+//            }
+//            if(dir==4){
+//                moveRight(m);
+//            }
+//
+//        }
         public void optimizedMove(paintbrush p, mazeOnScreen m){
             int[] fCoords = new int[] {y/50,x/50};
             int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
