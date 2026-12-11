@@ -56,7 +56,9 @@ class BreakOut extends JPanel implements Runnable, KeyListener
         shaq = new shark(150, 145, 70, 60, 100);
 		old= new int[paint.getPainted().length][paint.getPainted()[0].length];
 		for(int i=0;i<paint.getPainted().length;i++){
-			old[i]=paint.getPainted()[i];
+			for(int j = 0;j<paint.getPainted()[i].length;j++){
+				old[i][j]=paint.getPainted()[i][j];
+			}
 		}
 		//Step 2
 		//initialize the Ball
@@ -129,8 +131,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		paint.paint(window);
 		tick++;
 		if(tick%15==0) {
-			fihs.optimizedMove(paint,maze);System.out.println();
-			System.out.println(Arrays.toString(old[10])+" adkfsjlagdjds "+Arrays.toString(paint.getPainted()[10]));
+			fihs.optimizedMove(paint,maze);
 		}
 		boolean flag = true;
 
@@ -139,17 +140,20 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			for(int j = 0;j<old[i].length;j++){
 				if(old[i][j]!=paint.getPainted()[i][j]){
 					flag = false;
-					System.out.println("poo");
 					break;
 				}
 			}
 		}
 		if(!flag){
 			count++;
-			System.out.println("chciken");
+
 
 		}
-		old = paint.getPainted();
+		for(int i=0;i<paint.getPainted().length;i++){
+			for(int j = 0;j<paint.getPainted()[i].length;j++){
+				old[i][j]=paint.getPainted()[i][j];
+			}
+		}
 		//step 1 - draw a Paddle
 
 		maze.paint(window);
