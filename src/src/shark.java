@@ -108,12 +108,15 @@ class shark extends Brick{
         if(r>0&&path[r-1][c]=='1')
             moveUp(m);
     }
-    public void lose(){
-        setX(200);
-        setY(200);
-        setW(250);
-        setH(250);
+    public void lose(Graphics window){
+        setX(150);
+        setY(150);
+        setW(300);
+        setH(300);
         I=Toolkit.getDefaultToolkit().getImage("sharkWin.png");
+        window.setFont(new Font("Algerian",Font.BOLD, 50));
+        window.setColor(Color.RED);
+        window.drawString("Haha you lose", 100, 100);
     }
 
 
@@ -125,7 +128,6 @@ class shark extends Brick{
 
         //Draw the Paddle with graphics methods
         //or use an Image
-        window.setColor(Color.RED);
 //        window.drawString("Rudolf only got a story because the night was foggy, otherwise he would have been benched ",10,300);
 //        window.drawString("forever... But it WAS foggy that night ",10,330);
 
