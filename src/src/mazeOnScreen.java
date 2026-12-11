@@ -25,6 +25,15 @@ class mazeOnScreen extends Canvas{
     public char[][] getMaze(){
         return maze;
     }
+    public int paths(){
+        int count =0;
+        for(int i = 0;i<maze.length;i++){
+            for(int j = 0;j<maze[i].length;j++){
+                if(maze[i][j]=='1') count++;
+            }
+        }
+        return count;
+    }
     public int[][] getS(){return shadow;}
     public LinkedList<Rectangle> getList(){
         return list;
