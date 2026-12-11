@@ -78,7 +78,7 @@ class shark extends Brick{
 
     }
     public void moveUp(mazeOnScreen m){
-        I=Toolkit.getDefaultToolkit().getImage("sharkUp.jpg");
+        I=Toolkit.getDefaultToolkit().getImage("sharkUp.png");
         if(getY()>15)
             setY(getY()-50);
         if(!onPath(m))
@@ -93,10 +93,10 @@ class shark extends Brick{
             setY(getY()-50);
 
     }
-    public void optimizedMove(paintbrush p, mazeOnScreen m){
+    public void delayedMove(paintbrush p, mazeOnScreen m, int minSteps, int maxSteps, int iterations){
         int[] fCoords = new int[] {y/50,x/50};
         int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
-        path = Helper.trace(m.getMaze(),fCoords[0],fCoords[1],pCoords[0],pCoords[1]);
+        path = Helper.wander(m.getMaze(),fCoords[0],fCoords[1],pCoords[0],pCoords[1],minSteps,maxSteps,iterations);
         int r = fCoords[0];
         int c = fCoords[1];
         if(c<path.length-1&&path[r][c+1]=='1')
@@ -116,7 +116,7 @@ class shark extends Brick{
         I=Toolkit.getDefaultToolkit().getImage("sharkWin.png");
         window.setFont(new Font("Algerian",Font.BOLD, 50));
         window.setColor(Color.RED);
-        window.drawString("Haha you lose", 100, 100);
+        window.drawString("Haha you lose in Algerian", 100, 100);
     }
 
 

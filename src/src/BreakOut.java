@@ -137,6 +137,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		tick++;
 		if(tick%20==0) {
 			fihs.optimizedMove(paint,maze);
+			shaq.delayedMove(paint,maze,0,15,250);
 		}
 		boolean flag = true;
 
