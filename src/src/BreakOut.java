@@ -135,7 +135,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		}
 		paint.paint(window);
 		tick++;
-		if(tick%15==0) {
+		if(tick%20==0) {
 			fihs.optimizedMove(paint,maze);
 		}
 		boolean flag = true;
@@ -166,7 +166,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
         shaq.paint(window);
 		//step 2 - draw a Ball
 		window.setColor(Color.RED);
-		window.drawString("Painted:"+count,20,20);
+		window.drawString("Painted:",2,15);
+		window.drawString(""+count,2,25);
 		if(lesserc == num){
 			Factory.run(10,10);
 			maze = new mazeOnScreen(Factory.getMaze());
