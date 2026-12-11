@@ -104,7 +104,7 @@ public class GeneratorRunner {
         Helper.printSetOfArrays(walk);
         System.out.println();
         Helper.printMatrix(maze);
-        m = Helper.wander(maze,x,y,x2,y2,0,60,2000);
+        m = Helper.wander(maze,x,y,x2,y2,0,20,300);
         System.out.println();
         Helper.printMatrix(m);
     }

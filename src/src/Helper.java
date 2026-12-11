@@ -93,6 +93,8 @@ public class Helper {
             int c = sc;
             LinkedHashSet<int[]> vis = new LinkedHashSet<>();
             O = new char[m.length][m[0].length];
+            for(int i=0; i<O.length; i++)
+                Arrays.fill(O[i],'0');
             vis.add(new int[]{sr, sc});
             while (steps < max) {
                 while (true) {
@@ -144,7 +146,7 @@ public class Helper {
     public static boolean isImpossible(char[][] m, int r, int c, LinkedHashSet<int[]> vis){
         int count = 0;
         while(count<4){
-            System.out.println(adj(m,r,c,true));
+            //System.out.println(adj(m,r,c,true));
             if(adj(m,r,c,true)<=1) {
                 if (count == 0)
                     if (get(m, r - 1, c) != '0' && !contains(vis, new int[]{r - 1, c}))
@@ -161,13 +163,13 @@ public class Helper {
             }
             count++;
         }
-        System.out.println("out of space");
+        //System.out.println("out of space");
         return true;
     }
     public static boolean isValid(){
         for(int i=0; i<O.length; i++)
             for(int j=0; j<O[0].length; j++) {
-                System.out.println(adj(O,i,j,true));
+                //System.out.println(adj(O,i,j,true));
                 if (adj(O, i, j, true) > 2)
                     return false;
             }
