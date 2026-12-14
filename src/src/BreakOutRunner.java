@@ -10,7 +10,7 @@ class BreakOutRunner extends JFrame
 
 	public BreakOutRunner()
 	{
-		super("Brick Breaker BreakOut");
+		super("Make Trax");
 
 		setSize(WIDTH,HEIGHT);
 

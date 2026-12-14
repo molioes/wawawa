@@ -22,7 +22,7 @@ public class paintbrush extends Brick{
         }
         shadow = m.getS();
         this.m=m;
-        color = Color.PINK;
+        changeColor(Helper.chooseRandom(0,255,1),Helper.chooseRandom(0,255,1),Helper.chooseRandom(0,255,1));
     }
     public int getX( ){ return x; }
     public void setX( int ex ){ x = ex; }
