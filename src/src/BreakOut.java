@@ -209,8 +209,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			life=5;
 		}
 		//step 3 -draw the bricks
-		if(fwin)fihs.lose(window);
-		if(swin)shaq.lose(window);
+		if(fwin)fihs.lose(window, count);
+		if(swin)shaq.lose(window, count);
 		if(fwin||swin){
 			paint.setX(0);
 		}
