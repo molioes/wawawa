@@ -23,6 +23,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 	private int num;
 	private int lesserc;
 	private int life;
+	private boolean fwin;
+	private boolean swin;
 	
 	//NOTE : CCOMPLETE ALL of STEP 2 AFTER the PADDLE works
 	//step 2
@@ -68,6 +70,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			}
 		}
 		num = maze.paths();
+		fwin = false;
+		swin=false;
 		//Step 2
 		//initialize the Ball
 		//start the bal in the middle of the screen
@@ -167,10 +171,10 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		if(tick%25==0) {
 			if (paint.getX() == fihs.getX() && paint.getY() == fihs.getY()) {
 				life--;
-				if (life == 0) {fihs.lose(window); life=0;}
+				if (life <= 0) {fwin=true;}
 			} else if (paint.getX() == shaq.getX() && paint.getY() == shaq.getY()) {
 				life--;
-				if (life == 0) {shaq.lose(window); life=0;}
+				if (life <= 0) {swin=true;}
 			}
 		}
 
@@ -205,7 +209,11 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			life=5;
 		}
 		//step 3 -draw the bricks
-		
+		if(fwin)fihs.lose(window);
+		if(swin)shaq.lose(window);
+		if(fwin||swin){
+			paint.setX(0);
+		}
 		//step 4 - GAME LOGIC
 		//add logic to see if the ball hits the paddle
 		//add logic to see if the ball hits the bricks
