@@ -22,6 +22,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 	private int[][] old;
 	private int num;
 	private int lesserc;
+	private int life;
 	
 	//NOTE : CCOMPLETE ALL of STEP 2 AFTER the PADDLE works
 	//step 2
@@ -51,6 +52,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		paint = new paintbrush(200,200,50,50,50,maze);
         count=0;
 		lesserc = 0;
+		life =5;
 
 
 		while(!paint.onPath(maze))
@@ -162,6 +164,15 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			}
 		}
 		//step 1 - draw a Paddle
+		if(tick%25==0) {
+			if (paint.getX() == fihs.getX() && paint.getY() == fihs.getY()) {
+				life--;
+				if (life == 0) {fihs.lose(window); life=0;}
+			} else if (paint.getX() == shaq.getX() && paint.getY() == shaq.getY()) {
+				life--;
+				if (life == 0) {shaq.lose(window); life=0;}
+			}
+		}
 
 		maze.paint(window);
         fihs.paint(window);
@@ -170,6 +181,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		window.setColor(Color.RED);
 		window.drawString("Painted:",2,15);
 		window.drawString(""+count,2,25);
+		window.drawString("Lives:",2,40);
+		window.drawString(""+life,2,50);
 		if(lesserc == num){
 			Factory.run(10,10);
 			maze = new mazeOnScreen(Factory.getMaze());
@@ -189,6 +202,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			}
 			num = maze.paths();
 			lesserc=0;
+			life=5;
 		}
 		//step 3 -draw the bricks
 		
