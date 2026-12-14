@@ -57,7 +57,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,50,maze);
         do fihs = new Fishy(Helper.chooseRandom(0, 500, 50), Helper.chooseRandom(0, 500, 50), 50, 50, 100);
         while (!fihs.onPath(maze));
-        shaq = new shark(150, 145, 70, 60, 100);
+		do shaq = new shark(Helper.chooseRandom(0, 500, 50), Helper.chooseRandom(0, 500, 50), 50, 50, 100);
+		while (!shaq.onPath(maze));
 		old= new int[paint.getPainted().length][paint.getPainted()[0].length];
 		for(int i=0;i<paint.getPainted().length;i++){
 			for(int j = 0;j<paint.getPainted()[i].length;j++){
@@ -135,10 +136,10 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		}
 		paint.paint(window);
 		tick++;
-		if(tick%20==0) {
+		if(tick%20==0)
 			fihs.optimizedMove(paint,maze);
-			shaq.delayedMove(paint,maze,0,15,250);
-		}
+		if(tick%15==0)
+			shaq.seek(paint,maze);
 		boolean flag = true;
 
         for(int i =0;i<old.length;i++){
@@ -177,7 +178,7 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 				paint = new paintbrush(Helper.chooseRandom(0,500,50), Helper.chooseRandom(0,500,50),50,50,50,maze);
 			do fihs = new Fishy(Helper.chooseRandom(0, 500, 50), Helper.chooseRandom(0, 500, 50), 50, 50, 100);
 			while (!fihs.onPath(maze));
-			shaq = new shark(150, 145, 70, 60, 100);
+			shaq = new shark(150, 145, 50, 50, 100);
 			old= new int[paint.getPainted().length][paint.getPainted()[0].length];
 			for(int i=0;i<paint.getPainted().length;i++){
 				for(int j = 0;j<paint.getPainted()[i].length;j++){

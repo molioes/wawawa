@@ -93,10 +93,57 @@ class shark extends Brick{
             setY(getY()-50);
 
     }
-    public void delayedMove(paintbrush p, mazeOnScreen m, int minSteps, int maxSteps, int iterations){
+    private int canSeePaintbrush(paintbrush p){
+        int[] fCoords = new int[] {y/50,x/50};
+        int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
+        return fCoords[0]==pCoords[0]?1:fCoords[1]==pCoords[1]?2:0;
+    }
+    public void seek(paintbrush p, mazeOnScreen m){
+        int oculus = canSeePaintbrush(p);
+        if(oculus==0)
+            return;
+        int[] fCoords = new int[] {y/50,x/50};
+        int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
+        if(oculus==1){
+            if(fCoords[1]<pCoords[1])
+                moveRight(m);
+            else moveLeft(m);
+        } else {
+            if(fCoords[0]<pCoords[0])
+                moveDown(m);
+            else moveUp(m);
+        }
+    }
+    public boolean delayedMove(paintbrush p, mazeOnScreen m, int minSteps, int maxSteps, int iterations){
         int[] fCoords = new int[] {y/50,x/50};
         int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
         path = Helper.wander(m.getMaze(),fCoords[0],fCoords[1],pCoords[0],pCoords[1],minSteps,maxSteps,iterations);
+        boolean cont = false;
+        outer:
+        for(char[] rw : path)
+            for(char col : rw)
+                if(col=='1'){
+                    cont = true;
+                    break outer;
+                }
+        if(!cont)
+            return false;
+        int r = fCoords[0];
+        int c = fCoords[1];
+        if(c<path.length-1&&path[r][c+1]=='1')
+            moveRight(m);
+        if(c>0&&path[r][c-1]=='1')
+            moveLeft(m);
+        if(r<path.length-1&&path[r+1][c]=='1')
+            moveDown(m);
+        if(r>0&&path[r-1][c]=='1')
+            moveUp(m);
+        return true;
+    }
+    public void optimizedMove(paintbrush p, mazeOnScreen m){
+        int[] fCoords = new int[] {y/50,x/50};
+        int[] pCoords = new int[] {p.getY()/50,p.getX()/50};
+        path = Helper.trace(m.getMaze(),fCoords[0],fCoords[1],pCoords[0],pCoords[1]);
         int r = fCoords[0];
         int c = fCoords[1];
         if(c<path.length-1&&path[r][c+1]=='1')
