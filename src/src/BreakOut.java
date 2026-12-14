@@ -167,10 +167,10 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		if(tick%25==0) {
 			if (paint.getX() == fihs.getX() && paint.getY() == fihs.getY()) {
 				life--;
-				if (life == 0) {fihs.lose(window); life=0;}
+				if (life == 0) {fihs.lose(window, count); life=0;}
 			} else if (paint.getX() == shaq.getX() && paint.getY() == shaq.getY()) {
 				life--;
-				if (life == 0) {shaq.lose(window); life=0;}
+				if (life == 0) {shaq.lose(window, count); life=0;}
 			}
 		}
 
@@ -205,8 +205,8 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 			life=5;
 		}
 		//step 3 -draw the bricks
-		
 		//step 4 - GAME LOGIC
+fihs.lose(window, count);
 		//add logic to see if the ball hits the paddle
 		//add logic to see if the ball hits the bricks
 	}	

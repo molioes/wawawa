@@ -155,12 +155,14 @@ class shark extends Brick{
         if(r>0&&path[r-1][c]=='1')
             moveUp(m);
     }
-    public void lose(Graphics window){
+    public void lose(Graphics window, int w){
         Graphics2D g2 = (Graphics2D) window; //use .gif or .png, you can choose the image
         g2.drawImage(Toolkit.getDefaultToolkit().getImage("sharkWin.png"),150,150, 300, 300, this);
         window.setFont(new Font("Algerian",Font.BOLD, 50));
         window.setColor(Color.RED);
-        window.drawString("Haha you lose", 50, 100);
+        window.drawString("Haha you lose!", 50, 100);
+        window.setColor(Color.ORANGE);
+        window.drawString("Your Score: " + w, 60, 145);
     }
 
 

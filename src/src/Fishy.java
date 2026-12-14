@@ -53,13 +53,14 @@ import java.util.Arrays;
 
         }
 
-        public void lose(Graphics window){
+        public void lose(Graphics window, int w){
             Graphics2D g2 = (Graphics2D) window; //use .gif or .png, you can choose the image
             g2.drawImage(Toolkit.getDefaultToolkit().getImage("goldwin.png"),100,150, 300, 300, this);
             window.setFont(new Font("Algerian",Font.BOLD, 50));
             window.setColor(Color.RED);
             window.drawString("Haha you lose", 50, 100);
-        }
+            window.setColor(Color.ORANGE);
+            window.drawString("Your Score: " + w, 60, 145);        }
 
 //paintbrsuh
 //        public void move(paintbrush p,mazeOnScreen m){
