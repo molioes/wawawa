@@ -54,14 +54,11 @@ import java.util.Arrays;
         }
 
         public void lose(Graphics window){
-            setX(150);
-            setY(150);
-            setW(300);
-            setH(300);
-            I=Toolkit.getDefaultToolkit().getImage("goldwin.png");
+            Graphics2D g2 = (Graphics2D) window; //use .gif or .png, you can choose the image
+            g2.drawImage(Toolkit.getDefaultToolkit().getImage("goldwin.png"),100,150, 300, 300, this);
             window.setFont(new Font("Algerian",Font.BOLD, 50));
             window.setColor(Color.RED);
-            window.drawString("Haha you lose", 100, 100);
+            window.drawString("Haha you lose", 50, 100);
         }
 
 //paintbrsuh
