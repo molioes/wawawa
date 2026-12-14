@@ -156,14 +156,11 @@ class shark extends Brick{
             moveUp(m);
     }
     public void lose(Graphics window){
-        setX(150);
-        setY(150);
-        setW(300);
-        setH(300);
-        I=Toolkit.getDefaultToolkit().getImage("sharkWin.png");
+        Graphics2D g2 = (Graphics2D) window; //use .gif or .png, you can choose the image
+        g2.drawImage(Toolkit.getDefaultToolkit().getImage("sharkWin.png"),150,150, 300, 300, this);
         window.setFont(new Font("Algerian",Font.BOLD, 50));
         window.setColor(Color.RED);
-        window.drawString("Haha you lose in Algerian", 100, 100);
+        window.drawString("Haha you lose", 50, 100);
     }
 
 
@@ -171,6 +168,7 @@ class shark extends Brick{
 
 
     public void paint( Graphics window )
+
     {
 
         //Draw the Paddle with graphics methods
