@@ -8,7 +8,7 @@ public class paintbrush extends Brick{
     private int[][] painted;
     private int[][] shadow;
     private mazeOnScreen m;
-
+    private Color color;
 
     public paintbrush(int xx, int yy, int ww, int hh, int size, mazeOnScreen m){
         x = xx;
@@ -22,6 +22,7 @@ public class paintbrush extends Brick{
         }
         shadow = m.getS();
         this.m=m;
+        color = Color.PINK;
     }
     public int getX( ){ return x; }
     public void setX( int ex ){ x = ex; }
@@ -103,7 +104,7 @@ public class paintbrush extends Brick{
 
         //Draw the Paddle with graphics methods
         //or use an Image
-        window.setColor(Color.PINK);
+        window.setColor(color);
         for(int i =0;i<painted.length;i++){
             for(int j = 0;j<painted.length;j++){
                 if(painted[i][j]==1){
@@ -128,6 +129,9 @@ public class paintbrush extends Brick{
 		Graphics2D g2 = (Graphics2D) window; //use .gif or .png, you can choose the image
     	g2.drawImage(I, getX(), getY(), getW(), getH(), this);
 
+    }
+    public void changeColor(int red, int green, int blue){
+        color = new Color(red,green,blue);
     }
     public String toString(){
         return getX()+" "+getY();
