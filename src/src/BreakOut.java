@@ -187,6 +187,17 @@ class BreakOut extends JPanel implements Runnable, KeyListener
 		window.drawString(""+count,2,25);
 		window.drawString("Lives:",2,40);
 		window.drawString(""+life,2,50);
+        window.setColor(Color.WHITE);
+        window.drawString("Try not", 2, 65);
+        window.drawString("to get", 2, 75);
+        window.drawString("caught", 2, 85);
+        window.drawString("by the", 2, 95);
+        window.drawString("fish and", 2, 105);
+
+        window.drawString("paint all", 2, 115);
+        window.drawString("of the", 2, 125);
+        window.drawString("squares!", 2, 135);
+
 		if(lesserc == num){
 			Factory.run(10,10);
 			maze = new mazeOnScreen(Factory.getMaze());
